@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding - {{ agency_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome to {{ agency_name }}!</h1>
+            <p>Let's get you set up. This will only take 5 minutes.</p>
+        </div>
+
+        <form id="onboardingForm">
+            <div class="form-section">
+                <h2>Personal Information</h2>
+
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name" required placeholder="Jane Smith">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="jane.smith@agency.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Role & Department</h2>
+
+                <div class="form-group">
+                    <label for="role">Your Role *</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select your role...</option>
+                        <option value="copywriter">Copywriter</option>
+                        <option value="designer">Designer</option>
+                        <option value="strategist">Strategist</option>
+                        <option value="project_manager">Project Manager</option>
+                        <option value="account_manager">Account Manager</option>
+                    </select>
+                    <small class="help-text">This will customize your onboarding experience</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department" placeholder="Content, Creative, Strategy, etc.">
+                </div>
+
+                <div class="form-group">
+                    <label for="start_date">Start Date *</label>
+                    <input type="date" id="start_date" name="start_date" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Manager Information</h2>
+
+                <div class="form-group">
+                    <label for="manager_name">Manager's Name *</label>
+                    <input type="text" id="manager_name" name="manager_name" required placeholder="Sarah Johnson">
+                </div>
+
+                <div class="form-group">
+                    <label for="manager_email">Manager's Email</label>
+                    <input type="email" id="manager_email" name="manager_email" placeholder="sarah@agency.com">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Additional Information</h2>
+
+                <div class="form-group">
+                    <label for="equipment_needs">Equipment Needs</label>
+                    <textarea id="equipment_needs" name="equipment_needs" rows="3" placeholder="Laptop, monitor, software licenses, etc."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency_contact">Emergency Contact</label>
+                    <input type="text" id="emergency_contact" name="emergency_contact" placeholder="Name and phone number">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    Start My Onboarding
+                </button>
+            </div>
+        </form>
+
+        <div id="successMessage" class="success-message" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h2>You're all set!</h2>
+            <p>We're creating your workspace right now. You'll receive an email within 15 minutes with:</p>
+            <ul>
+                <li>Your personal Google Drive folder with training materials</li>
+                <li>Your onboarding task list in ClickUp</li>
+                <li>Welcome guide and 90-day roadmap</li>
+                <li>Next steps and calendar invites</li>
+            </ul>
+            <p class="onboarding-id">Onboarding ID: <strong id="displayOnboardingId"></strong></p>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <h3>Oops! Something went wrong</h3>
+            <p id="errorText"></p>
+            <button onclick="location.reload()" class="btn-secondary">Try Again</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Need help? Contact HR at <a href="mailto:hr@agency.com">hr@agency.com</a></p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
